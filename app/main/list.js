@@ -15,7 +15,7 @@
           </div>
 
           {tab === "calendar" && (
-            <CalendarView data={data}
+            <CalendarView data={data} saveRecords={customEvents => persist({ ...data, customEvents })}
               onOpenLine={(id) => setView({ name: "lineDetail", id })}
               onOpenLarva={(id) => setView({ name: "detail", id })}
               onAddEvent={(ev) => { persist({ ...data, customEvents: [...(data.customEvents || []), { ...ev, id: uid() }] }); say("✓ 일정 추가됨"); }}
@@ -45,6 +45,7 @@
             {(() => {
               const items = [];
               (data.customEvents || []).forEach((c) => {
+                if (!c.date) return;
                 const dd = dday(c.date);
                 if (dd >= 0 && dd <= 3) items.push({ id: c.id + "_d", title: c.title, dd });
                 if (c.remindDate) {
